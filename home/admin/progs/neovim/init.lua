@@ -57,6 +57,16 @@ vim.keymap.set('', '<C-W><right>', '<C-W>L', { remap = true })
 local lspkind = require('lspkind')
 lspkind.setup({})
 
+require("lsp_signature").setup({
+  bind        = true,
+  hint_enable = false,
+  hint_prefix = '»',
+  handler_opts = {
+    border = "rounded"
+  },
+  toggle_key = '<C-s>',
+})
+
 vim.keymap.set('n', 'K', function() vim.lsp.buf.hover({
     border     = 'rounded',
     max_width  = 80,
@@ -86,7 +96,11 @@ cmp.setup({
         ['<TAB>']     = cmp.mapping.select_next_item(),
         ['<S-TAB>']   = cmp.mapping.select_prev_item(),
     }),
-    sources = cmp.config.sources({{ name = 'nvim_lsp', }}, {{ name = 'buffer', }}),
+    sources = cmp.config.sources({
+        { name = 'nvim_lsp', }
+    }, {
+        { name = 'buffer', }
+    }),
     formatting = {
         fields = { 'abbr', 'icon', 'kind', 'menu' },
         format = lspkind.cmp_format({
@@ -111,9 +125,17 @@ cmp.setup.cmdline({ '/', '?' }, {
 cmp.setup.cmdline(':', {
   mapping = cmp.mapping.preset.cmdline(),
   sources = cmp.config.sources({
-    { name = 'path' }
+    { name = "path" }
   }, {
-    { name = 'cmdline' }
+    { name = "cmdline" }
+  }, {
+    { name = "rg" }
+  }, {
+    { name = "dotenv" }
+  }, {
+    { name = "buffer" }
+  }, {
+    { name = "treesitter" }
   }),
   matching = { disallow_symbol_nonprefix_matching = false }
 })
@@ -134,6 +156,7 @@ vim.lsp.enable('rust_analyzer')
 vim.lsp.enable('tinymist')
 vim.lsp.enable('markdown-oxide')
 vim.lsp.enable('bashls')
+vim.lsp.enable('pylsp')
 
 require('tiny-inline-diagnostic').setup({
     preset = "powerline",

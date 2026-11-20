@@ -34,7 +34,7 @@ rec {
   ];
 
   services.logind.settings.Login = {
-    HandleLidSwitch = "poweroff";
+    HandleLidSwitch = "sleep";
   };
 
   boot.kernelPackages = pkgs.linuxPackages_latest;

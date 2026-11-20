@@ -10,5 +10,6 @@
     markdown-oxide
     rust-analyzer
     tinymist
+    python314Packages.python-lsp-server
   ];
 }

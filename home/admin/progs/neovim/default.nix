@@ -26,6 +26,7 @@
       cmp-dotenv
       cmp-nvim-lua
       cmp-path
+      cmp-rg
       cmp-treesitter
       diffview-nvim
       gitsigns-nvim
@@ -33,6 +34,7 @@
       hop-nvim
       lualine-nvim
       lspkind-nvim
+      lsp_signature-nvim
       marks-nvim
       nvim-cmp
       nvim-lspconfig
