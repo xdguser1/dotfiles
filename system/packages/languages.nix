@@ -6,6 +6,7 @@
 {
   environment.systemPackages = with pkgs; [
     clang
+    clang-tools
     gcc
     gdb
     nodejs_24

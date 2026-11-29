@@ -207,7 +207,7 @@ bindings = {
             { mods.main .. " + F", hl.dsp.window.float({ action = "toggle", }), {}, },
             { mods.main .. " + P", hl.dsp.window.pin({}), {}, },
             { mods.main .. " +  C", hl.dsp.window.center({}), {}, },
-            { mods.main .. " + equal", hl.dsp.window.fullscreen({ action = "toggle", }), },
+            { mods.main .. " + equal", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle", }), },
             { mods.opt1 .. " + T", hl.dsp.group.toggle({}), {}, },
             { mods.opt1 .. " + L", hl.dsp.group.lock({ action = "toggle" }), {}, },
         },
@@ -334,6 +334,9 @@ hl.config({
     },
     xwayland = {
         force_zero_scaling = true,
+    },
+    scrolling = {
+      direction = "left",
     },
 })
 
