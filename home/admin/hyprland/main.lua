@@ -420,6 +420,11 @@ hl.window_rule({
     size = "622 652",
 })
 
+hl.window_rule({
+    match = { workspace = 4, },
+    float     = true,
+})
+
 if hl.plugin.dynamic_cursors then
     hl.config({
         plugin = {
